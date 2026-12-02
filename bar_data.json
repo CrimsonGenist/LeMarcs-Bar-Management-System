@@ -13,13 +13,6 @@
       "phone": "032-234-5678",
       "email": "visayas_food@example.com",
       "address": "Mandaue City"
-    },
-    {
-      "supplier_id": 3,
-      "supplier_name": "Manila Spirits C",
-      "phone": "0917 555 0100",
-      "email": "manila@example.com",
-      "address": "Manile"
     }
   ],
   "categories": [
@@ -41,7 +34,7 @@
       "category_id": 1,
       "product_name": "Red Horse Beer",
       "quantity_in_stock": 100,
-      "price": 95.5
+      "price": 90.0
     },
     {
       "product_id": 2,
@@ -58,14 +51,6 @@
       "product_name": "Cheese Nachos",
       "quantity_in_stock": 30,
       "price": 180.0
-    },
-    {
-      "product_id": 4,
-      "supplier_id": 1,
-      "category_id": 1,
-      "product_name": "Peanuts",
-      "quantity_in_stock": 0,
-      "price": 0.01
     }
   ],
   "employees": [
@@ -137,32 +122,14 @@
       "quantity": 2,
       "transaction_date": "2026-10-01",
       "payment_method": "GCash"
-    },
-    {
-      "transaction_id": 4,
-      "customer_id": 1,
-      "employee_id": 3,
-      "product_id": 1,
-      "quantity": 1,
-      "transaction_date": "2026-11-17",
-      "payment_method": "Cash"
-    },
-    {
-      "transaction_id": 5,
-      "customer_id": 1,
-      "employee_id": 3,
-      "product_id": 1,
-      "quantity": 1,
-      "transaction_date": "2026-11-17",
-      "payment_method": "cash"
     }
   ],
   "counters": {
-    "suppliers": 4,
+    "suppliers": 3,
     "categories": 3,
-    "products": 5,
+    "products": 4,
     "employees": 4,
     "customers": 3,
-    "transactions": 6
+    "transactions": 4
   }
 }

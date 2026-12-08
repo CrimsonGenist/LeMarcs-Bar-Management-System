@@ -1,84 +1,54 @@
-# CS 26 Exam 3 – Technical Documentation
-## LeMarcs Bar Management System
+# LeMarcs Bar Management System
 
-**Authors:** Marc F. Soriano and Allen Dave L. Suano
-**Course / Section:** CS 26 – Software Development Fundamentals / [SECTION], University of Mindanao – College of Computing Education
-**Examination:** Exam 3 (Weeks 6–7): Technical Documentation
-**Submission date:** [DATE]
-**Language / version:** Python 3.15.0, PyQt6 [VERSION]
+## 1. Project Information
 
----
-
-## A. Program title and overview
-
-**Program name:** LeMarcs Bar Management System
-
-**Intended users:** A bar manager, cashier, or staff member who needs a simple way to keep track of suppliers, products, employees, customers, and sales without a spreadsheet or a database server.
-
-This program is a desktop Python application for a small bar, with a graphical interface built in PyQt6. It keeps records for suppliers, categories, products, employees, customers, and transactions in an SQLite database. The user can create, view, update, delete, and search records. The program also checks the input, prevents some invalid deletions, updates stock when a sale is recorded, computes sales totals, and saves changes between runs. It is the improved version of the text-based, JSON-file program from Exam 2.
-
----
-
-## B. Problem description
-
-A bar handles many connected pieces of information every day: which supplier provides which product, how much stock is left, who processed a sale, and who bought what. When this is written on paper or in a loose notebook, records are easily lost, duplicated, or entered with mistakes (for example, a sale recorded for a product that does not exist, or a negative quantity).
-
-The program was made to keep these records organized, check the values entered by the user, prevent deletion of records that are still being used, keep stock counts consistent with sales, and save the data so it is still available after closing the program.
-
-| Stage | Description |
+| Item | Detail |
 |---|---|
-| **Inputs** | Button clicks, text typed in forms, drop-down selections, number boxes, and search text |
-| **Processing** | Validates each value, converts it to the right type, checks links between tables and duplicates, checks and updates stock, and computes totals |
-| **Outputs** | On-screen tables, dashboard counts and total sales, confirmation or error messages, and the updated `lemarcs.db` database |
+| Student name(s) | [YOUR NAME(S)] |
+| Course / Section | CS 26 – Software Development Fundamentals / [SECTION] |
+| Examination | Exam 3: Technical Documentation |
+| Submission date | [DATE] |
+| Python version | [run `python --version`] |
+| PyQt version | PyQt6 [run `pip show PyQt6`] |
 
----
+## 2. System Overview and Objectives
 
-## C. Program objectives
+**Problem.** A small bar needs to track its suppliers, products, staff, customers and sales. Records kept by hand can disagree with each other, for example a sale that is not reflected in the stock count.
 
-1. **Create** a new record in any of the six tables and save it to the database.
-2. **Read** all records of a table in an on-screen table, and search them.
-3. **Update** an existing record using a form already filled with its current values.
-4. **Delete** a record only after confirmation and only when no other record depends on it.
-5. **Calculate** each transaction's total and the overall sales total, **update stock** for every sale, and **reject invalid input** without crashing.
+**Target users.** The bar manager and cashiers.
 
----
+**Purpose.** A desktop application that keeps these records in one SQLite database and updates stock when a sale is recorded.
 
-## D. Program requirements and features
+**Objectives**
 
-### Implemented features
+1. Provide create, retrieve, update and delete screens for six kinds of records.
+2. Deduct stock automatically on each sale and refuse to sell more than is available.
+3. Reject invalid input and protect records that other records depend on.
+4. Preserve the price charged on past sales when a product price changes.
 
-| Feature | Description |
-|---|---|
-| Graphical interface | Sidebar navigation, dashboard, six record screens, and add/edit forms |
-| Six-table CRUD | Create, Read, Update, Delete for every table |
-| Search | Filters the rows of the current table as the user types |
-| Field validation | Text length, phone format, email format, whole numbers, positive prices, real calendar dates |
-| Foreign-key checking | Drop-down lists offer existing records, and SQLite enforces the links |
-| Unique category name | Two categories cannot share the same name (case-insensitive) |
-| Safe delete | A record that is still referenced cannot be deleted; delete asks for Yes/No confirmation |
-| Auto-increment IDs | SQLite assigns IDs; an ID is not reused after a delete |
-| Stock control | A sale reduces stock; editing or deleting a sale adjusts it back; overselling is refused |
-| Transaction totals | Each sale stores its unit price; the dashboard shows total sales |
-| Persistence | Data is saved in `lemarcs.db` |
-| Data import | On the first run, records from the Exam 2 `bar_data.json` are copied into the database |
+**Key features:** dashboard with record counts and total sales, six record screens, search, input validation, stock control.
 
-### Assumptions and limitations
+**Input – Process – Output**
 
-- One user at a time; the program has no login.
-- Each transaction contains **one product** (a deliberate simplification).
-- Imported sales take the product's price at the time of import, and their quantities are not deducted from the imported stock.
-- Money is stored as `REAL`, which can have small rounding differences.
-- A damaged database file is not repaired or backed up automatically.
-- Sample data uses fictional names and `example.com` e-mail addresses only.
+| Input | Process | Output |
+|---|---|---|
+| Form entries (names, prices, quantities, selections) | Validate, apply stock rules, run SQL | Updated tables, dashboard totals, success or error messages |
 
-### Planned enhancements (not implemented)
+## 3. Functional Requirements and Workflow
 
-- User login and roles.
-- Multi-item transactions (a separate order-line table).
-- Low-stock warnings, sorting and date filtering.
-- Printed receipts, reports, and database backup.
+| ID | Requirement | Status |
+|---|---|---|
+| FR1 | Add, view, edit and delete the six record types | Implemented |
+| FR2 | Search the records shown in a table | Implemented |
+| FR3 | Validate phone, email, date, number and required fields | Implemented |
+| FR4 | Deduct stock on a sale; return it when a sale is edited or deleted | Implemented |
+| FR5 | Block deletion of records still in use | Implemented |
+| FR6 | Show record counts and total sales value | Implemented |
+| FR7 | User login and roles | Planned (not implemented) |
+| FR8 | Several products in one sale | Planned (not implemented) |
+| FR9 | Printed receipts and reports | Planned (not implemented) |
 
-### Complete workflow: recording a sale
+**Complete transaction (recording a sale)**
 
 1. The user opens **Transactions** and clicks **+ Add Record**.
 2. The user selects the customer, employee and product, then enters quantity, date and payment method.
@@ -90,38 +60,7 @@ The program was made to keep these records organized, check the values entered b
 8. Both changes are committed together. On any error, both are rolled back.
 9. The table and dashboard refresh and a success message appears.
 
----
-
-## E. Program structure and modules
-
-```text
-LeMarcs-SQLite/
-├── gui.py               # main program: windows, forms, buttons, messages
-├── models.py            # record classes and input validation
-├── database.py          # SQLite tables, CRUD operations, stock rules
-├── bar_data.json        # old Exam 2 data, imported on the first run
-├── lemarcs.db           # database (created automatically)
-├── requirements.txt     # required package (PyQt6)
-└── tests/
-    └── test_database.py # automated tests
-```
-
-| File | Purpose |
-|---|---|
-| `gui.py` | Entry point. Holds `MainWindow` and `RecordDialog`. Run with `python gui.py`. |
-| `models.py` | Defines one class per record type and the `validate()` function. |
-| `database.py` | The only file that runs SQL. Creates tables, saves records, and applies stock rules. |
-
-**How the modules work together:** `gui.py` imports `Database` and `MODELS`. The window opens one `Database` object. A form builds a record object, which validates the input, and passes it to the database. This keeps the screen, the checking, and the saving separate.
-
-```python
-from database import Database
-from models import MODELS
-```
-
----
-
-## F. Object-oriented program design
+## 4. OOP Design
 
 ```text
 Record (abstract)
@@ -137,6 +76,8 @@ MainWindow --uses--> Database --creates--> Record objects
 MainWindow --opens--> RecordDialog --uses--> Database and Record classes
 ```
 
+### 4.1 Classes, Attributes, and Methods
+
 | Class | Responsibility | Key attributes | Key methods |
 |---|---|---|---|
 | `Record` | Common validation and data access | `_id`, `_values`, `fields` | `get`, `to_dict`, `from_row`, `display_name` |
@@ -149,7 +90,9 @@ MainWindow --opens--> RecordDialog --uses--> Database and Record classes
 | `RecordDialog` | Add/edit form (extends `QDialog`) | `db`, `model`, `inputs` | `create_input`, `save` |
 | `MainWindow` | Navigation, tables, dashboard (extends `QMainWindow`) | `db`, `pages` | `refresh_table`, `add_record`, `edit_record`, `delete_record` |
 
-**Objects and constructors.** An object such as `Product(values)` represents one record. The shared constructor in `Record` validates every field before the object can be used.
+### 4.2 Encapsulation, Inheritance, and Polymorphism
+
+**Objects and constructors.** `Product(values)` creates one product object. The constructor in `Record` validates every field, so an object built from user input cannot hold invalid format data.
 
 ```python
 def __init__(self, values, record_id=None):
@@ -174,7 +117,7 @@ def __init__(self, values, record_id=None):
             raise ValueError(f"{label}: {error}") from None
 ```
 
-**Encapsulation** keeps data and the work on it inside a class. `Database.__connection` is private, so the interface must use `Database` methods instead of running SQL itself. `Record` keeps its values in `_values` (protected by convention) and returns only a copy.
+**Encapsulation.** `Database.__connection` is private (name-mangled), so the GUI must use `Database` methods instead of running SQL itself. `Record` keeps its data in `_values` (protected by convention) and returns only a copy:
 
 ```python
 def to_dict(self):
@@ -182,7 +125,7 @@ def to_dict(self):
     return dict(self._values)
 ```
 
-**Inheritance** lets classes reuse code. All record classes inherit from `Record`, and `Employee` and `Customer` also inherit `full_name()` from `Person`.
+**Inheritance.** All record classes inherit validation from `Record`. `Employee` and `Customer` also inherit from `Person`:
 
 ```python
 class Person(Record):
@@ -193,85 +136,20 @@ class Person(Record):
         return self.full_name()
 ```
 
-**Polymorphism** means the same method call can behave differently. Each class provides its own `display_name()` result, so one loop can fill any drop-down list.
+**Polymorphism.** Each class answers `display_name()` in its own way. The form fills any drop-down with the same line of code, without checking which class it has:
 
 ```python
 for row in self.db.all(parent_table):
     combo.addItem(f"#{row.record_id} - {row.display_name()}", row.record_id)
 ```
 
----
+**Collaboration.** During a sale, `RecordDialog` builds a `Transaction`, `Database` stores it and adjusts the product stock, and `MainWindow` refreshes the screen.
 
-## G. Data structures
+## 5. SQLite Database Design
 
-### Tuple – fixed field definitions
+The database file is `lemarcs.db`, created beside the program on first run. At that time the records in `bar_data.json` (the earlier version's storage) are imported once. Imported sales take the product's price at import as `unit_price`, and their quantities are **not** deducted from the imported stock.
 
-A tuple is immutable, so it is ideal for information that must **not** change while the program runs, such as the fields of each record class.
-
-```python
-# each field: (key, form label, data kind, required?)
-("quantity", "Quantity", "int_pos", True)
-```
-
-### Dictionary – record values and the class lookup
-
-A dictionary stores data as **key → value** pairs. Each object keeps its values in a dictionary, and `MODELS` finds the right class from a table name.
-
-```python
-MODELS = {
-    cls.table: cls
-    for cls in (Supplier, Category, Product, Employee, Customer, Transaction)
-}
-```
-
-### List – rows returned by the database
-
-`Database.rows()` returns a list of dictionaries, which the interface loops through to fill a table.
-
----
-
-## H. Functions and methods
-
-| File | Function / method | Purpose |
-|---|---|---|
-| `models.py` | `validate(kind, raw)` | Check and convert one value; raise `ValueError` if invalid |
-| `models.py` | `get`, `to_dict`, `from_row` | Read record values, or build an object from a database row |
-| `models.py` | `display_name` | Short name for drop-downs and confirmations |
-| `database.py` | `add`, `update`, `delete` | Create, update, delete with commit or rollback |
-| `database.py` | `rows`, `get`, `all`, `count`, `total_sales` | Retrieve records and summaries |
-| `database.py` | `__take_stock`, `__return_stock` | Keep stock consistent with sales |
-| `gui.py` | `create_input`, `save` | Build form controls and save the form |
-| `gui.py` | `refresh_table`, `refresh_dashboard`, `search_records` | Show and filter data |
-| `gui.py` | `add_record`, `edit_record`, `delete_record` | Respond to the buttons |
-
-### Code excerpt – protecting stock
-
-```python
-def __take_stock(self, product_id, quantity):
-    product = self.__require("products", product_id)
-    if quantity > product["quantity_in_stock"]:
-        raise ValueError(
-            f"Not enough stock. Only {product['quantity_in_stock']} available.")
-    self.__connection.execute(
-        "UPDATE products SET quantity_in_stock = quantity_in_stock - ? "
-        "WHERE product_id = ?", (quantity, product_id))
-    return product["price"]
-```
-
-The quantity is checked before stock is reduced. If it is too large, an error is raised and nothing is saved.
-
----
-
-## I. SQLite database design and CRUD
-
-| Item | Detail |
-|---|---|
-| File name | `lemarcs.db` |
-| Location | Same folder as the program files |
-| Connection | Opened when the window starts, closed when it closes |
-| Persistence | Records remain between runs |
-
-### Relationships
+### 5.1 Tables and Relationships
 
 ```text
 suppliers  1 --- * products
@@ -280,8 +158,6 @@ products   1 --- * transactions
 customers  1 --- * transactions
 employees  1 --- * transactions
 ```
-
-### Table definitions
 
 ```sql
 CREATE TABLE IF NOT EXISTS suppliers (
@@ -336,13 +212,14 @@ CREATE TABLE IF NOT EXISTS transactions (
 );
 ```
 
-- **Primary keys** identify each row; **foreign keys** are enforced with `PRAGMA foreign_keys = ON`.
-- **Constraints:** `NOT NULL`, `UNIQUE` category names, and `CHECK` rules on stock, price, and quantity.
-- `unit_price` is stored with each sale so later price changes do not alter past totals.
+- **Primary keys** identify each row. `AUTOINCREMENT` prevents reuse of deleted IDs.
+- **Foreign keys** are enforced with `PRAGMA foreign_keys = ON`.
+- **Constraints:** `NOT NULL`, `UNIQUE` category names (ignoring case), and `CHECK` rules against negative stock and non-positive price or quantity.
+- `unit_price` is stored with each sale so later price changes do not alter history. The total is calculated as `quantity * unit_price`.
 
-### CRUD operations
+### 5.2 CRUD Operations and Transactions
 
-User values are passed as `?` parameters. Table and column names come only from the class definitions.
+Table and column names come only from the class definitions. User values are always passed as `?` parameters.
 
 **Create**
 
@@ -427,23 +304,35 @@ def delete(self, table, record_id):
         raise ValueError(self.__explain(error)) from None
 ```
 
-**Commit and rollback:** `with self.__connection:` commits when the block succeeds and rolls back when it raises an error. A sale and its stock change are therefore saved together or not at all.
+**Stock rule**
 
----
+```python
+def __take_stock(self, product_id, quantity):
+    product = self.__require("products", product_id)
+    if quantity > product["quantity_in_stock"]:
+        raise ValueError(
+            f"Not enough stock. Only {product['quantity_in_stock']} available.")
+    self.__connection.execute(
+        "UPDATE products SET quantity_in_stock = quantity_in_stock - ? "
+        "WHERE product_id = ?", (quantity, product_id))
+    return product["price"]
+```
 
-## J. PyQt6 GUI design and integration
+**Connection, commit and rollback.** One connection is opened when the window starts and closed when it closes. `with self.__connection:` commits if the block succeeds and rolls back if it raises an error. Integrity errors are converted to readable messages; other `sqlite3.Error` problems are shown in a "Database Error" dialog.
+
+## 6. PyQt GUI Design and Integration
 
 | Screen | Purpose | Main controls |
 |---|---|---|
 | Sidebar | Navigation | `QPushButton` |
 | Dashboard | Counts and sales total | `QLabel`, `QFrame` cards |
-| Record screens (6) | List and manage records | `QTableWidget`, `QLineEdit`, `QPushButton` |
-| Add/Edit form | Data entry | `QLineEdit`, `QComboBox`, `QSpinBox`, `QDoubleSpinBox`, `QDialogButtonBox` |
+| Record screens (6) | List and manage records | `QTableWidget`, `QLineEdit` search, `QPushButton` |
+| Add/Edit dialog | Data entry | `QLineEdit`, `QComboBox`, `QSpinBox`, `QDoubleSpinBox`, `QDialogButtonBox` |
 | Messages | Feedback | `QMessageBox` |
 
-**Layouts:** `QHBoxLayout`, `QVBoxLayout`, `QFormLayout`, and `QStackedWidget` for switching pages.
+**Layouts:** `QHBoxLayout` (sidebar and content), `QVBoxLayout` (pages), `QFormLayout` (dialog fields), `QStackedWidget` (switching pages).
 
-### Signals and slots
+**Signals and slots**
 
 | Signal | Slot |
 |---|---|
@@ -452,9 +341,9 @@ def delete(self, table, record_id):
 | Search `textChanged` | `search_records` |
 | Dialog `accepted` / `rejected` | `save` / `reject` |
 
-**Flow:** user action → event handler → validation → `Database` method → SQLite → table refresh and message.
+**Flow:** user action → event handler → record class validation → `Database` method → SQLite → table refresh and message.
 
-### Screenshots
+**Screenshots**
 
 ![Dashboard](screenshots/01_dashboard.png)
 *Figure 1. Dashboard*
@@ -462,8 +351,8 @@ def delete(self, table, record_id):
 ![Products screen](screenshots/02_products.png)
 *Figure 2. Products screen*
 
-![Add Transaction form](screenshots/03_add_transaction.png)
-*Figure 3. Add Transaction form*
+![Add transaction dialog](screenshots/03_add_transaction.png)
+*Figure 3. Add Transaction dialog*
 
 ![Not enough stock message](screenshots/04_no_stock.png)
 *Figure 4. Not enough stock message*
@@ -474,50 +363,24 @@ def delete(self, table, record_id):
 ![Cannot delete message](screenshots/06_cannot_delete.png)
 *Figure 6. Cannot delete message*
 
-![Search and edit](screenshots/07_search_edit.png)
-*Figure 7. Search and edit*
+## 7. Implemented Functions
 
-![Record kept after reopening](screenshots/08_after_reopen.png)
-*Figure 8. Record kept after reopening*
+| Function | Classes involved | Database effect |
+|---|---|---|
+| Add record | `RecordDialog`, record class, `Database.add` | `INSERT` |
+| View and search | `MainWindow`, `Database.rows` | `SELECT` (search filters the displayed rows) |
+| Edit record | `RecordDialog`, `Database.update` | `UPDATE` |
+| Delete record | `MainWindow`, `Database.delete` | `DELETE` after confirmation |
+| Record sale | `Transaction`, `Database.add` | `INSERT` and stock `UPDATE` |
+| Dashboard | `MainWindow`, `count`, `total_sales` | `COUNT`, `SUM` |
 
-![Automated test output](screenshots/09_tests_passed.png)
-*Figure 9. Automated test output*
+**Validation and errors.** Format and required-field errors are raised by the record classes; stock, duplicate and link errors by `Database`. Both appear in a warning dialog, and the add/edit form stays open so the entry can be corrected. Number boxes also stop out-of-range values from being typed.
 
----
+## 8. Testing, Debugging, and Results
 
-## K. Error handling
+### 8.1 Automated tests of the logic and database
 
-### Input-validation errors (expected, caused by the user)
-
-The record classes and `Database` raise `ValueError`. The form catches it, shows a warning, and stays open for correction.
-
-```python
-except ValueError as error:
-    QMessageBox.warning(self, "Invalid Input", str(error))
-```
-
-| Expected error | Handling |
-|---|---|
-| Letters or negative values in number boxes | The number box does not accept them |
-| Blank required field | "… is required." |
-| Bad phone / email format | Regular-expression check and warning |
-| Impossible date | "Use YYYY-MM-DD format." |
-| Quantity larger than stock | "Not enough stock." |
-| Duplicate category name | "That name already exists." |
-| Deleting a record in use | "Cannot Delete" warning |
-| Edit or delete with no row selected | "Please select a record first." |
-
-### Environment and database errors
-
-Other `sqlite3.Error` problems while saving or deleting appear in a "Database Error" dialog. Problems while opening the program appear in a "Startup Error" dialog.
-
----
-
-## L. Testing, debugging, and results
-
-### Automated tests (logic and database)
-
-**Test method:** Each test used a temporary database with the sample data. Command: `python -m unittest discover -s tests -v`. Observed on Linux with Python 3.13.18: **12 tests ran, all passed.** These tests do not cover the interface.
+Command: `python -m unittest discover -s tests -v`. Observed on Linux, Python 3.13.18: **12 tests ran, all passed.** Each test used a temporary database with the sample data. These tests do not exercise the GUI.
 
 | ID | Feature | Input / precondition | Expected | Actual (observed) | Status |
 |---|---|---|---|---|---|
@@ -534,55 +397,47 @@ Other `sqlite3.Error` problems while saving or deleting appear in a "Database Er
 | T11 | Foreign key | Sale of product 999 | Rejected | As expected | Pass |
 | T12 | Persistence | Add category, reopen database | Kept; sample data not re-imported | As expected (3 categories) | Pass |
 
-Evidence: `tests/test_database.py`, Figure 9.
+Evidence: `tests/test_database.py`.
 
-### GUI tests
+### 8.2 GUI tests (to be run by the student)
 
 | ID | Steps | Expected | Actual | Status | Evidence |
 |---|---|---|---|---|---|
-| G1 | Start with fresh sample data | 3 products, 2 suppliers, 2 customers, 3 transactions | [ ] | [ ] | Fig. 1 |
-| G2 | Sell 5 Red Horse Beer | Success message; stock falls by 5 | [ ] | [ ] | Fig. 2, 3 |
-| G3 | Sell more than the stock | "Not enough stock"; form stays open | [ ] | [ ] | Fig. 4 |
+| G1 | Start the program | Dashboard shows 3 products, 2 suppliers, 2 customers, 3 transactions (fresh sample data) | [ ] | [ ] | Fig. 1 |
+| G2 | Add a sale of 5 Red Horse Beer | Success message; stock falls by 5 | [ ] | [ ] | Fig. 2, 3 |
+| G3 | Add a sale larger than the stock | "Not enough stock"; dialog stays open | [ ] | [ ] | Fig. 4 |
 | G4 | Add supplier with phone `-------` | Invalid phone warning | [ ] | [ ] | Fig. 5 |
 | G5 | Delete a supplier that has products | "Cannot Delete" warning | [ ] | [ ] | Fig. 6 |
-| G6 | Search, then edit the matching row | The correct record opens | [ ] | [ ] | Fig. 7 |
-| G7 | Close and reopen the program | Added records remain | [ ] | [ ] | Fig. 8 |
+| G6 | Search, then edit the matching row | The correct record opens | [ ] | [ ] | |
+| G7 | Close and reopen the program | Added records remain | [ ] | [ ] | |
 
-### Debugging observation
+### 8.3 Debugging investigation: past sale totals changing
 
-**What was observed:** In the Exam 2 version, raising a product's price changed the total of a past sale from 270.00 to 600.00.
+- **Symptom:** In the earlier JSON version, raising a product's price changed the total of a past sale from 270.00 to 600.00.
+- **Cause:** The total was calculated from the product's *current* price; the sale did not store its own price.
+- **Fix:** Added the `unit_price` column, filled when the sale is made.
+- **Retest:** Test T7 passes; the old total stays the same after the price change.
 
-**Cause:** The total was calculated from the product's current price because the sale did not store its own price.
+A second defect found in the earlier version was that sales never reduced stock. It was fixed with `__take_stock()` and checked by T2, T3 and T5.
 
-**Correction:** A `unit_price` column was added and filled when the sale is made.
+## 9. Conclusion and Limitations
 
-**Verification:** Automated test T7 passes: the old total stays the same after the price change.
+The system meets the objectives at the database and logic level, as shown by the automated tests. GUI behavior is to be confirmed by the tests in Section 8.2.
 
-**Another issue corrected:** Sales did not reduce stock. This is now handled by `__take_stock()` and checked by tests T2, T3, and T5.
+**Limitations**
 
----
+- One product per transaction.
+- No login or user roles.
+- Money is stored as `REAL`, which can have small rounding differences.
+- Search filters only the rows already displayed.
+- No backup or export feature.
 
-## M. Conclusion
+**Future enhancements (not yet implemented):** login and roles, multi-item sales, receipts and reports, storing money as whole centavos.
 
-The program manages six related tables through a graphical interface, supports create, read, update, and delete operations, validates input, protects referenced records, controls stock, and saves data in SQLite. The automated tests confirm the logic and database behavior; the interface is checked by the GUI tests in Section L. Separating the interface, record classes, and database code made the program easier to organize and test.
+## 10. References
 
-**Limitations:** one product per transaction, no login, one user at a time, no automatic database backup, and money stored as `REAL`.
-
-**Possible improvements:**
-1. Add login and user roles.
-2. Allow several products in one transaction.
-3. Add reports, receipts, and low-stock warnings.
-
----
-
-## N. References
-
-- Python Software Foundation. *Python 3 documentation*, including `sqlite3`. https://docs.python.org/3/
-- Python Software Foundation. *The Python Tutorial*: https://docs.python.org/3/tutorial/
-- Riverbank Computing. *PyQt6 documentation*: https://www.riverbankcomputing.com/static/Docs/PyQt6/
-- SQLite. *Foreign key support*: https://www.sqlite.org/foreignkeys.html
-- Course materials and class discussions in CS 26 – Software Development Fundamentals were used to guide the program design, testing approach, and documentation format.
-- Bro Code (YouTube channel). Python programming tutorials – the main learning reference for the Python fundamentals used in this program.
-- **Acknowledgment of assistance:** Claude (Anthropic) and Perplexity were used to refine documentation and assist in coding, reviewing, and debugging. For Exam 3, Claude converted the storage to SQLite, added the record and database classes, fixed defects, wrote the automated tests, and drafted this document.
-
-**Development notes:** The program and documentation were developed by Marc F. Soriano and Allen Dave L. Suano with the assistance acknowledged above.
+- Python `sqlite3` documentation: https://docs.python.org/3/library/sqlite3.html
+- PyQt6 documentation: https://www.riverbankcomputing.com/static/Docs/PyQt6/
+- SQLite foreign key documentation: https://www.sqlite.org/foreignkeys.html
+- AI assistance: Claude (Anthropic) was used to convert the storage to SQLite, add the record and database classes, fix defects, write the automated tests and draft this document.
+- [Add any other resources used for the original application]

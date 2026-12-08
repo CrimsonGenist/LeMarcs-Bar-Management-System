@@ -14,88 +14,10 @@ from PyQt6.QtWidgets import (
 
 from database import Database
 from models import MODELS
+from theme import STYLE
 
 
-STYLE = """
-QWidget {
-    font-family: Segoe UI;
-    font-size: 10pt;
-    color: #263445;
-    background: #f3f5f8;
-}
-QFrame#Sidebar {
-    background: #834333;
-}
-QLabel#Brand {
-    color: white;
-    font-size: 20pt;
-    font-weight: bold;
-}
-QPushButton#Nav {
-    background: transparent;
-    color: white;
-    text-align: left;
-    padding: 12px;
-    border-radius: 6px;
-}
-QPushButton#Nav:hover, QPushButton#Nav:checked {
-    background: #304b65;
-}
-QLabel#Title {
-    font-size: 22pt;
-    font-weight: bold;
-    color: #172536;
-}
-QFrame#Card {
-    background: white;
-    border: 1px solid #dce2e8;
-    border-radius: 10px;
-}
-QLabel#Number {
-    font-size: 22pt;
-    font-weight: bold;
-    color: #2463a6;
-}
-QPushButton {
-    background: #2463a6;
-    color: white;
-    padding: 9px 14px;
-    border: none;
-    border-radius: 5px;
-}
-QPushButton:hover {
-    background: #194f89;
-}
-QPushButton#Secondary {
-    background: #e4eaf0;
-    color: #263445;
-}
-QPushButton#Delete {
-    background: #bd3939;
-}
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
-    background: white;
-    border: 1px solid #cbd4df;
-    border-radius: 5px;
-    padding: 7px;
-}
-QTableWidget {
-    background: white;
-    border: 1px solid #dce2e8;
-    gridline-color: #e8edf2;
-    selection-background-color: #d5e7fa;
-    selection-color: #172536;
-}
-QHeaderView::section {
-    background: #e8edf2;
-    padding: 9px;
-    border: none;
-    font-weight: bold;
-}
-QFrame#Sidebar QLabel, QFrame#Card QLabel {
-    background: transparent;
-}
-"""
+
 
 
 def format_value(record, key):
@@ -121,7 +43,7 @@ class RecordDialog(QDialog):
 
         layout = QVBoxLayout(self)
         heading = QLabel(self.windowTitle())
-        heading.setStyleSheet("font-size:17pt;font-weight:bold;")
+        heading.setObjectName("DialogTitle")
         layout.addWidget(heading)
 
         form = QFormLayout()
@@ -135,10 +57,7 @@ class RecordDialog(QDialog):
 
             self.inputs[key] = widget
 
-            form.addRow(
-                label + (" *" if required else ""),
-                widget
-            )
+            form.addRow(label, widget)
 
         layout.addLayout(form)
 
@@ -146,6 +65,10 @@ class RecordDialog(QDialog):
             QDialogButtonBox.StandardButton.Save |
             QDialogButtonBox.StandardButton.Cancel
         )
+
+        buttons.button(
+            QDialogButtonBox.StandardButton.Cancel
+        ).setObjectName("Secondary")
 
         buttons.accepted.connect(self.save)
         buttons.rejected.connect(self.reject)
@@ -267,8 +190,13 @@ class MainWindow(QMainWindow):
         side_layout.addWidget(brand)
 
         subtitle = QLabel("BAR MANAGEMENT")
-        subtitle.setStyleSheet("color:#aebdca;")
+        subtitle.setObjectName("Tagline")
         side_layout.addWidget(subtitle)
+
+        rule = QFrame()
+        rule.setObjectName("Rule")
+        rule.setFixedHeight(1)
+        side_layout.addWidget(rule)
 
         self.navigation = {}
 
@@ -290,7 +218,7 @@ class MainWindow(QMainWindow):
         dashboard_button = QPushButton("Dashboard")
         dashboard_button.setObjectName("Nav")
         dashboard_button.clicked.connect(self.open_dashboard)
-        side_layout.insertWidget(2, dashboard_button)
+        side_layout.insertWidget(3, dashboard_button)
 
         main_layout.addWidget(sidebar)
 
@@ -324,7 +252,9 @@ class MainWindow(QMainWindow):
         description = QLabel(
             "Overview of your bar operations and inventory."
         )
+        description.setObjectName("Subtitle")
         layout.addWidget(description)
+        layout.addSpacing(14)
 
         cards = QHBoxLayout()
         self.statistics = {}
@@ -353,6 +283,7 @@ class MainWindow(QMainWindow):
             self.statistics[key] = number
 
         layout.addLayout(cards)
+        layout.addSpacing(6)
 
         summary = QFrame()
         summary.setObjectName("Card")
@@ -360,9 +291,7 @@ class MainWindow(QMainWindow):
         summary_layout = QVBoxLayout(summary)
 
         summary_title = QLabel("Sales Summary")
-        summary_title.setStyleSheet(
-            "font-size:16pt;font-weight:bold;"
-        )
+        summary_title.setObjectName("SectionTitle")
 
         self.sales_count = QLabel()
         self.sales_total = QLabel()
@@ -408,6 +337,11 @@ class MainWindow(QMainWindow):
 
         widget = QTableWidget()
         widget.setAlternatingRowColors(True)
+        widget.verticalHeader().setVisible(False)
+        widget.setShowGrid(False)
+        widget.horizontalHeader().setDefaultAlignment(
+            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
+        )
 
         widget.setSelectionBehavior(
             QAbstractItemView.SelectionBehavior.SelectRows
@@ -502,6 +436,7 @@ class MainWindow(QMainWindow):
 
         widget.setHorizontalHeaderLabels([
             column.replace("_", " ").title()
+            .replace(" Id", " ID").replace(" In ", " in ")
             for column in columns
         ])
 

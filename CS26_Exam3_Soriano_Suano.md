@@ -49,7 +49,11 @@ The program was made to keep these records organized, check the values entered b
 
 | Feature | Description |
 |---|---|
+<<<<<<< HEAD
 | Graphical interface | Sidebar navigation, dashboard, six record screens, and add/edit forms in a dark, whiskey-inspired theme |
+=======
+| Graphical interface | Sidebar navigation, dashboard, six record screens, and add/edit forms |
+>>>>>>> parent of 7953257 (Furnished)
 | Six-table CRUD | Create, Read, Update, Delete for every table |
 | Search | Filters the rows of the current table as the user types |
 | Field validation | Text length, phone format, email format, whole numbers, positive prices, real calendar dates |
@@ -99,7 +103,10 @@ LeMarcs-SQLite/
 ├── gui.py               # main program: windows, forms, buttons, messages
 ├── models.py            # record classes and input validation
 ├── database.py          # SQLite tables, CRUD operations, stock rules
+<<<<<<< HEAD
 ├── theme.py             # colors and styles of the interface
+=======
+>>>>>>> parent of 7953257 (Furnished)
 ├── bar_data.json        # old Exam 2 data, imported on the first run
 ├── lemarcs.db           # database (created automatically)
 ├── requirements.txt     # required package (PyQt6)
@@ -112,7 +119,10 @@ LeMarcs-SQLite/
 | `gui.py` | Entry point. Holds `MainWindow` and `RecordDialog`. Run with `python gui.py`. |
 | `models.py` | Defines one class per record type and the `validate()` function. |
 | `database.py` | The only file that runs SQL. Creates tables, saves records, and applies stock rules. |
+<<<<<<< HEAD
 | `theme.py` | Holds the Qt style sheet (colors, fonts, button and table styles) so the look can be changed in one place. |
+=======
+>>>>>>> parent of 7953257 (Furnished)
 
 **How the modules work together:** `gui.py` imports `Database` and `MODELS`. The window opens one `Database` object. A form builds a record object, which validates the input, and passes it to the database. This keeps the screen, the checking, and the saving separate.
 
@@ -445,8 +455,11 @@ def delete(self, table, record_id):
 
 **Layouts:** `QHBoxLayout`, `QVBoxLayout`, `QFormLayout`, and `QStackedWidget` for switching pages.
 
+<<<<<<< HEAD
 **Appearance:** The interface uses a dark, whiskey-inspired style (charcoal background, amber accents, cream text, serif headings) defined in `theme.py` and applied with `app.setStyleSheet()`. Controls are given an object name, such as `Nav`, `Secondary`, or `Delete`, so the style sheet can style each kind separately.
 
+=======
+>>>>>>> parent of 7953257 (Furnished)
 ### Signals and slots
 
 | Signal | Slot |
@@ -471,6 +484,52 @@ All screenshots are compiled in the attached PDF, `CS26_Exam3_Soriano_Suano.pdf`
 - Figure 7. Search and edit
 - Figure 8. Record kept after reopening
 - Figure 9. Automated test output
+
+<<<<<<< HEAD
+---
+=======
+![Add Transaction form](screenshots/03_add_transaction.png)
+*Figure 3. Add Transaction form*
+>>>>>>> parent of 7953257 (Furnished)
+
+## K. Error handling
+
+### Input-validation errors (expected, caused by the user)
+
+The record classes and `Database` raise `ValueError`. The form catches it, shows a warning, and stays open for correction.
+
+<<<<<<< HEAD
+```python
+except ValueError as error:
+    QMessageBox.warning(self, "Invalid Input", str(error))
+```
+
+| Expected error | Handling |
+|---|---|
+| Letters or negative values in number boxes | The number box does not accept them |
+| Blank required field | "… is required." |
+| Bad phone / email format | Regular-expression check and warning |
+| Impossible date | "Use YYYY-MM-DD format." |
+| Quantity larger than stock | "Not enough stock." |
+| Duplicate category name | "That name already exists." |
+| Deleting a record in use | "Cannot Delete" warning |
+| Edit or delete with no row selected | "Please select a record first." |
+
+### Environment and database errors
+
+Other `sqlite3.Error` problems while saving or deleting appear in a "Database Error" dialog. Problems while opening the program appear in a "Startup Error" dialog.
+
+---
+
+=======
+![Search and edit](screenshots/07_search_edit.png)
+*Figure 7. Search and edit*
+
+![Record kept after reopening](screenshots/08_after_reopen.png)
+*Figure 8. Record kept after reopening*
+
+![Automated test output](screenshots/09_tests_passed.png)
+*Figure 9. Automated test output*
 
 ---
 
@@ -502,6 +561,7 @@ Other `sqlite3.Error` problems while saving or deleting appear in a "Database Er
 
 ---
 
+>>>>>>> parent of 7953257 (Furnished)
 ## L. Testing, debugging, and results
 
 ### Automated tests (logic and database)
